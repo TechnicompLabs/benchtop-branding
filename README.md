@@ -2,7 +2,7 @@
 
 Branding RPMs for **Technicomp Benchtop Linux** (an immutable Tumbleweed-based openSUSE derivative, built against openSUSE:Factory). Built on OBS directly from this repository via scmsync, as `tc-benchtop-branding` in `home:technicomp:benchtop`.
 
-As in `benchtop-settings`, the installed files are laid out as a filesystem tree that mirrors their final paths, and the spec installs the tree verbatim. Two packages come out of it:
+As in `benchtop-settings`, the installed files are laid out as a filesystem tree that mirrors their final paths, and the spec installs the tree verbatim. Three packages come out of it:
 
 - **tc-benchtop-branding** - the desktop backgrounds in `usr/share/backgrounds/tc-benchtop/`, in the colors of technicomplabs.io: `tc-benchtop-l.png` for the light style (the site's page), `tc-benchtop-d.png` for the dark style (the site's page in dark mode), and `tc-benchtop-board.png`, an alternative in the style of the site's navy board panel. `usr/share/gnome-background-properties/` lists them in Settings, Appearance, and `usr/share/glib-2.0/schemas/90-tc-benchtop-branding.gschema.override` makes the first pair the default. The override sorts after openSUSE's `20_openSUSE-branding.gschema.override`, and glib-compile-schemas lets a later file replace an earlier file's value.
 - **distribution-logos-tc-benchtop** - the Technicomp logos in `usr/share/pixmaps/distribution-logos/`. It provides `distribution-logos` in place of `distribution-logos-openSUSE-Tumbleweed`, with the same file names, because openSUSE's own packages refer to those files:
@@ -11,12 +11,13 @@ As in `benchtop-settings`, the installed files are laid out as a filesystem tree
   - `square-hicolor.svg`, `square-symbolic.svg` - the `distributor-logo` and `distributor-logo-symbolic` icons (links from distribution-logos-openSUSE-icons).
   - `apple-touch-icon.svg`, `apple-touch-icon.png`, `favicon.ico` - Cockpit's branding.
   - `light-dual-branding.svg` - the full logo, light, for dark backgrounds.
+- **grub2-branding-tc-benchtop** - the boot menu theme of the installer medium, in `usr/share/grub2/themes/openSUSE/`. The medium is Agama's installer image, whose boot loader is GRUB (an installed system starts with systemd-boot and does not have this package). The scripts that build that image write a boot menu that uses the theme named `SLE` or the one named `openSUSE` (`fix_bootconfig`), so the package provides `grub2-branding` in place of `grub2-branding-openSUSE`, at its path and under its theme name. `theme.txt` is openSUSE's with the background in the dark style's page color (`#161B24`) and the Technicomp logo; the selected entry's bar and the scrollbar are in the logo's blue. The fonts are not in this repository: the build copies them from `grub2-branding-openSUSE`.
 
 Only the build descriptions (`*.spec`, `*.rpmlintrc`, `README.md`, `.obs/`), the license files, `source/` and `tools/` live outside the tree.
 
 ## The logos
 
-`source/TECHNICOMP-LABS-LOGO.svg` is the master: one path, the brain-and-globe mark above the TECHNICOMP LABS wordmark. `tools/make-logos` generates every file in `usr/share/pixmaps/distribution-logos/` from it. It splits the path into the mark (the topmost group of shapes) and the wordmark (everything below), and places them with SVG transforms, leaving the path data itself unchanged. The inline logo is the mark followed by the wordmark, in the light blue of the website's light mark (`#D6E6F5`); the square logos are the mark alone, in the logo's blue.
+`source/TECHNICOMP-LABS-LOGO.svg` is the master: one path, the brain-and-globe mark above the TECHNICOMP LABS wordmark. `tools/make-logos` generates every file in `usr/share/pixmaps/distribution-logos/` from it, and the images of the GRUB theme (`logo.png`, the inline logo 45 px high as openSUSE's; `highlight_c.png` and `slider_*.png`). It splits the path into the mark (the topmost group of shapes) and the wordmark (everything below), and places them with SVG transforms, leaving the path data itself unchanged. The inline logo is the mark followed by the wordmark, in the light blue of the website's light mark (`#D6E6F5`); the square logos are the mark alone, in the logo's blue.
 
 After changing the source, regenerate and commit the results (run from the repository root; needs rsvg-convert and ImageMagick, for example `brew install librsvg imagemagick`):
 

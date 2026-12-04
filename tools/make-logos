@@ -23,6 +23,14 @@ to them:
     favicon.ico              Cockpit
     light-dual-branding.svg  the full logo, light, for dark backgrounds
 
+It also rewrites the images of the GRUB theme in
+usr/share/grub2/themes/openSUSE/ (the boot menu of the installer medium):
+
+    logo.png                 light-inline at the height of openSUSE's logo
+    highlight_c.png          the selected entry's bar, in the logo's blue
+    slider_n.png, slider_c.png, slider_s.png
+                             the scrollbar's thumb, in the same blue
+
 The source is one path: the brain-and-globe mark above the TECHNICOMP LABS
 wordmark. Its subpaths are grouped by height: the topmost group is the mark,
 everything below it is the wordmark. Each file arranges the two with SVG
@@ -46,6 +54,8 @@ INLINE_HEIGHT = 64    # natural height of light-inline in pixels (openSUSE's: 44
 WORD_HEIGHT = 0.62    # wordmark height in light-inline, relative to the mark
 GAP = 0.28            # space between mark and wordmark, relative to the mark
 FAVICON_SIZES = (16, 24, 32, 48, 64)
+GRUB_DIR = "usr/share/grub2/themes/openSUSE"
+GRUB_LOGO_HEIGHT = 45  # as openSUSE's logo.png (198 x 45); theme.txt has the size
 
 COMMENT = ("Technicomp Labs logo, CC-BY-SA-4.0 (COPYING.artwork). Generated "
            "from source/TECHNICOMP-LABS-LOGO.svg by tools/make-logos; "
@@ -207,7 +217,23 @@ def main():
             pngs.append(png)
         run(magick, *pngs, out("favicon.ico"))
 
-    print(f"make-logos: wrote {len(os.listdir(OUTDIR))} files to {OUTDIR}")
+    # GRUB theme: the logo, and the highlight and scrollbar in the logo's blue.
+    # The thumb is 12 px wide in a 20 px column, with round ends, as openSUSE's.
+    # PNG32 (8-bit RGBA), as openSUSE's files are.
+    os.makedirs(GRUB_DIR, exist_ok=True)
+    gout = lambda name: os.path.join(GRUB_DIR, name)
+    png32 = lambda name: "PNG32:" + gout(name)
+    run(rsvg, "-h", str(GRUB_LOGO_HEIGHT), "-o", gout("logo.png"),
+        out("light-inline.svg"))
+    run(magick, "-size", "1x1", f"xc:{fill}", png32("highlight_c.png"))
+    thumb = ("-size", "20x6", "xc:none", "-fill", fill, "-draw")
+    run(magick, *thumb, "roundrectangle 4,0 15,11 6,6", png32("slider_n.png"))
+    run(magick, *thumb, "roundrectangle 4,-6 15,5 6,6", png32("slider_s.png"))
+    run(magick, "-size", "20x1", "xc:none", "-fill", fill, "-draw",
+        "rectangle 4,0 15,0", png32("slider_c.png"))
+
+    print(f"make-logos: wrote {len(os.listdir(OUTDIR))} files to {OUTDIR} "
+          f"and {len(os.listdir(GRUB_DIR)) - 1} to {GRUB_DIR}")
 
 
 if __name__ == "__main__":

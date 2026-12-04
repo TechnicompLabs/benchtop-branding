@@ -8,7 +8,8 @@
 # tools/make-logos generates usr/share/pixmaps/distribution-logos/ from
 # source/TECHNICOMP-LABS-LOGO.svg, and tools/make-wallpaper the backgrounds in
 # usr/share/backgrounds/tc-benchtop/ from source/TECHNICOMP-LABS-LOGO.png; see
-# README.md.
+# README.md. tools/make-logos also generates the images of the GRUB theme in
+# usr/share/grub2/themes/openSUSE/.
 #
 Name:           tc-benchtop-branding
 Version:        0.1.0
@@ -19,13 +20,16 @@ URL:            https://github.com/TechnicompLabs/benchtop-branding
 Source0:        LICENSE
 Source1:        COPYING.artwork
 BuildArch:      noarch
+# the fonts of the GRUB theme are copied from openSUSE's
+BuildRequires:  grub2-branding-openSUSE
 Requires:       distribution-logos-tc-benchtop = %{version}
 
 %description
 Branding of Technicomp Benchtop Linux: the default GNOME desktop background,
 with one image for the light style and one for the dark style, and an
 alternative background, all offered under Settings, Appearance. The Technicomp
-logos are in distribution-logos-tc-benchtop.
+logos are in distribution-logos-tc-benchtop, and the boot menu theme of the
+installer medium is in grub2-branding-tc-benchtop.
 
 %package -n distribution-logos-tc-benchtop
 Summary:        Technicomp logos for Technicomp Benchtop Linux
@@ -40,6 +44,20 @@ The Technicomp logos, at the paths of openSUSE's distribution logos. openSUSE's
 packages refer to them: the BGRT boot splash draws light-inline.png at the
 bottom of the screen, the GDM login screen shows light-inline.svg, the
 distributor-logo icons link to the square logos, and Cockpit uses the icons.
+
+%package -n grub2-branding-tc-benchtop
+Summary:        Technicomp boot menu theme for GRUB
+License:        CC-BY-SA-4.0 AND CC-BY-SA-3.0
+# In place of grub2-branding-openSUSE, at its path and under its theme name
+# (openSUSE): the scripts that build Agama's installer image write a boot menu
+# that uses the theme named SLE or the one named openSUSE (fix_bootconfig).
+Provides:       grub2-branding = %{version}
+Conflicts:      grub2-branding
+
+%description -n grub2-branding-tc-benchtop
+The boot menu theme of the Technicomp Benchtop Linux installer medium, whose
+boot loader is GRUB: openSUSE's theme with the Technicomp logo and colors.
+An installed system starts with systemd-boot and does not need this package.
 
 %prep
 cp %{SOURCE0} %{SOURCE1} .
@@ -65,6 +83,13 @@ if [ -z "$treeroot" ]; then
 fi
 install -d "%{buildroot}"
 ( cd "$treeroot" && cp -a --no-preserve=ownership usr "%{buildroot}/" )
+# The GRUB theme's fonts are openSUSE's, under the names by which the boot menu
+# of Agama's installer image loads them, with the license they come under.
+for font in ascii.pf2 DejaVuSans-Bold14.pf2 DejaVuSans10.pf2 DejaVuSans12.pf2; do
+    install -m 0644 %{_datadir}/grub2/themes/openSUSE/$font \
+        %{buildroot}%{_datadir}/grub2/themes/openSUSE/$font
+done
+cp %{_datadir}/grub2/themes/openSUSE/COPYING.CC-BY-SA-3.0 .
 
 %files
 %license LICENSE COPYING.artwork
@@ -82,5 +107,11 @@ install -d "%{buildroot}"
 %files -n distribution-logos-tc-benchtop
 %license COPYING.artwork
 %{_datadir}/pixmaps/distribution-logos
+
+%files -n grub2-branding-tc-benchtop
+%license COPYING.artwork COPYING.CC-BY-SA-3.0
+%dir %{_datadir}/grub2
+%dir %{_datadir}/grub2/themes
+%{_datadir}/grub2/themes/openSUSE
 
 %changelog
