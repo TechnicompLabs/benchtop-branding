@@ -26,8 +26,8 @@ Requires:       distribution-logos-tc-benchtop = %{version}
 
 %description
 Branding of Technicomp Benchtop Linux: the default GNOME desktop background,
-with one image for the light style and one for the dark style, and an
-alternative background, all offered under Settings, Appearance. The Technicomp
+the navy board, and an alternative with one image for the light style and one
+for the dark style, all offered under Settings, Appearance. The Technicomp
 logos are in distribution-logos-tc-benchtop, and the boot menu theme of the
 installer medium is in grub2-branding-tc-benchtop.
 

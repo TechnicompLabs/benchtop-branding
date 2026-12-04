@@ -1,9 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE wallpapers SYSTEM "gnome-wp-list.dtd">
 <!-- Technicomp Benchtop Linux: the backgrounds listed in Settings, Appearance.
-     The first is the default (90-tc-benchtop-branding.gschema.override), with
-     one image for the light style and one for the dark style. -->
+     The first is the default (90-tc-benchtop-branding.gschema.override); the
+     second has one image for the light style and one for the dark style. -->
 <wallpapers>
+  <wallpaper deleted="false">
+    <name>Technicomp Benchtop Board</name>
+    <filename>/usr/share/backgrounds/tc-benchtop/tc-benchtop-board.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#141e33</pcolor>
+    <scolor>#141e33</scolor>
+  </wallpaper>
   <wallpaper deleted="false">
     <name>Technicomp Benchtop</name>
     <filename>/usr/share/backgrounds/tc-benchtop/tc-benchtop-l.png</filename>
@@ -12,13 +20,5 @@
     <shade_type>solid</shade_type>
     <pcolor>#f6f3ec</pcolor>
     <scolor>#161b24</scolor>
-  </wallpaper>
-  <wallpaper deleted="false">
-    <name>Technicomp Benchtop Board</name>
-    <filename>/usr/share/backgrounds/tc-benchtop/tc-benchtop-board.png</filename>
-    <options>zoom</options>
-    <shade_type>solid</shade_type>
-    <pcolor>#141e33</pcolor>
-    <scolor>#141e33</scolor>
   </wallpaper>
 </wallpapers>

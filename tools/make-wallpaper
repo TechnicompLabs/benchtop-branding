@@ -15,7 +15,7 @@ technicomplabs.io (assets/css/main.css) and of its header's logo lockup:
     tc-benchtop-d.png      dark style: the dark-mode page #161b24; the mark in
                            the light mark's blue #d6e6f5 (mark-light.png), the
                            wordmark in the dark-mode link blue #7db6e8
-    tc-benchtop-board.png  alternative: the dark-mode board panel #141e33 with
+    tc-benchtop-board.png  the default: the dark-mode board panel #141e33 with
                            its soft glow at the top left and its triangle
                            lattice; the logo in chalk #ece8df
 
