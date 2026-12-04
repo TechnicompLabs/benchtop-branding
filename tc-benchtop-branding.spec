@@ -20,8 +20,11 @@ URL:            https://github.com/TechnicompLabs/benchtop-branding
 Source0:        LICENSE
 Source1:        COPYING.artwork
 BuildArch:      noarch
-# the fonts of the GRUB theme are copied from openSUSE's
+# the fonts of the GRUB theme are copied from openSUSE's. That package requires
+# "grub2 or grub2-common", a choice the Build Service does not make by itself
+# ("have choice"); grub2-common, the one without the boot loader, settles it
 BuildRequires:  grub2-branding-openSUSE
+BuildRequires:  grub2-common
 Requires:       distribution-logos-tc-benchtop = %{version}
 
 %description
